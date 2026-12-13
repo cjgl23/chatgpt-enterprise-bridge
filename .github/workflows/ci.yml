@@ -14,6 +14,6 @@ concurrency:
 
 jobs:
   ci:
-    uses: cjgl23/github-workflows/.github/workflows/ci.yml@b25f7e44fd55ce5efd4c57175557e00789d64070
+    uses: cjgl23/github-workflows/.github/workflows/ci.yml@11d82ca11f71d4a232201119b960835aca8cb536
     with:
       project-type: auto
