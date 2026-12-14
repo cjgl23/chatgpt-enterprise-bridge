@@ -1,10 +1,18 @@
 const test = require('node:test');
 const assert = require('node:assert/strict');
+const { execFileSync } = require('node:child_process');
 
 const chatgpt = require('../src/chatgptClient');
 
-test('sessions are pinned to Latest unless CHATGPT_MODEL overrides it', () => {
-  assert.equal(chatgpt.PINNED_MODEL, process.env.CHATGPT_MODEL || 'Latest');
+test('sessions default to GPT-6 and honor an explicit CHATGPT_MODEL', () => {
+  const loadModel = (env) => execFileSync(process.execPath, [
+    '-p', 'require(process.argv[1]).PINNED_MODEL', require.resolve('../src/chatgptClient'),
+  ], { env, encoding: 'utf8' }).trim();
+
+  const env = { ...process.env };
+  delete env.CHATGPT_MODEL;
+  assert.equal(loadModel(env), 'GPT-6');
+  assert.equal(loadModel({ ...env, CHATGPT_MODEL: 'Latest' }), 'Latest');
 });
 
 test('ChatGPT thinking-level helpers preserve Instant as the default', () => {

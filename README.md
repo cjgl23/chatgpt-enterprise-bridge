@@ -394,7 +394,7 @@ one is already set on the machine, the bridge uses it and ignores the key in
 |---|---|---|
 | `CHATGPT_BRIDGE_API_KEY` | random each start | The key your apps send in the `x-api-key` header. **Set this.** Without it, a new key is printed every start and your apps break on every restart. |
 | `CHATGPT_BRIDGE_PORT` | `4747` | Port number. Change it if something else already uses 4747. Your apps must use the same port. |
-| `CHATGPT_MODEL` | `Latest` | Which model to choose in ChatGPT's model picker, using its exact label (for example `GPT-5.6 Sol`). If the label isn't in the picker, opening a session fails rather than using a different model. |
+| `CHATGPT_MODEL` | `GPT-6` | Choose a model using its exact picker label (for example `GPT-5.6 Luna` where available). An unavailable label produces an error when opening a session. |
 | `CHATGPT_BRIDGE_BROWSER_CHANNEL` | `msedge` | Which installed browser to drive: `msedge` or `chrome`. |
 | `CHATGPT_HEADLESS` | `true` | `false` shows the browser window while it works. Handy for seeing what's going wrong. |
 | `CHATGPT_BRIDGE_PROFILE_DIR` | `~/.chatgpt-enterprise-bridge` | Folder where the saved login lives. |
@@ -479,7 +479,7 @@ bug; keep using `npm start`.
 | *session is missing or has expired* (HTTP `409`) | Log in again ([step 6](#6-log-in-to-chatgpt-one-time)). |
 | *… is not available in this workspace's ChatGPT model picker* | Open chatgpt.com, click the model picker, and copy a model name exactly into `CHATGPT_MODEL`. |
 | *Medium/High … is disabled* | Your account hit its usage limit for that level. Wait for it to reset or use `instant`. |
-| *ChatGPT finished its reply without any text (blank reply)* | The chosen model returned nothing. Try again, or pick another model with `CHATGPT_MODEL` (for example `GPT-5.6 Sol`). |
+| *ChatGPT finished its reply without any text (blank reply)* | Try again, or set `CHATGPT_MODEL` to another label in your workspace's model picker. |
 | Rate-limit errors (HTTP `429`) | You're sending too much, too fast. Slow down, or raise `CHATGPT_REQUEST_DELAY_MS`. |
 | Want to see what it's doing | Set `CHATGPT_HEADLESS=false` in `.env`, restart, and watch the browser window. |
 

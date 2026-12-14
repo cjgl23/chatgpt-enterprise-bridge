@@ -81,13 +81,11 @@ function thinkingLevelLabel(value = 'instant') {
   return level[0].toUpperCase() + level.slice(1);
 }
 
-// The model every session is pinned to: the picker's "Latest" entry, which
-// tracks ChatGPT's newest model. History: on 2026-10-14/15 "Latest" (then
-// GPT-6) returned EMPTY replies to the long Amigo tester prompt while
-// GPT-5.6 Sol answered it, so sessions were pinned to Sol until 2026-11-14.
-// Blank replies now fail fast with EmptyReplyError; if that recurs, set
-// CHATGPT_MODEL="GPT-5.6 Sol" (or any label shown in the picker).
-const PINNED_MODEL = process.env.CHATGPT_MODEL || 'Latest';
+// The current Enterprise picker lists GPT-6 by name. The former "Latest"
+// entry returned blank replies on some long prompts when it used GPT-6.
+// Blank replies fail fast with EmptyReplyError. Set CHATGPT_MODEL to an
+// explicit picker label if this recurs or the workspace has a different list.
+const PINNED_MODEL = process.env.CHATGPT_MODEL || 'GPT-6';
 
 function modelLabel(value = 'instant') {
   return `ChatGPT Enterprise (${PINNED_MODEL}, ${thinkingLevelLabel(value)})`;
